@@ -1,0 +1,54 @@
+"$schema"       = 'https://starship.rs/config-schema.json'
+
+add_newline     = true
+command_timeout = 300
+scan_timeout = 30
+
+# Whitelist format: only the modules listed here ever render, so every
+# language module is effectively disabled without listing each one.
+format = """
+╭─$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration─╮\
+$jobs\
+$line_break\
+$character"""
+
+
+[character]
+error_symbol   = "[╰─](bold green)[➤](bold green)"
+success_symbol = "[╰─](bold green)[➤](bold red)"
+
+[directory]
+# truncation_length   = 2
+# truncation_symbol   = "…/"
+# Vrepo_root_style    = "bold cyan"
+# repo_root_format    = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+truncate_to_repo      = false
+truncation_length     = 0
+truncation_symbol     = ""
+
+[git_branch]
+# format   = "[$branch]($style) "
+# style    = "italic cyan"
+disabled   = false
+# ignore_branches = ['main']
+
+[git_status]
+disabled   = true
+format     = '[$all_status]($style)'
+style      = "cyan"
+ahead      = "⇡${count} "
+diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
+behind     = "⇣${count} "
+conflicted = " "
+up_to_date = " "
+untracked  = "? "
+modified   = " "
+stashed    = ""
+staged     = ""
+renamed    = ""
+deleted    = ""

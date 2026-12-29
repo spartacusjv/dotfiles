@@ -1,0 +1,7 @@
+[user]
+	name = spartacus
+	email = spartacus.jv@gmail.com
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = input
